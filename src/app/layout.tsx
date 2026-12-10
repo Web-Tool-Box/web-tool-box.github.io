@@ -79,6 +79,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteConfig.url,
   },
+  other: {
+    'google-adsense-account': siteConfig.adsense.publisherId,
+  },
   manifest: '/manifest.json',
 };
 
