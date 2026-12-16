@@ -22,7 +22,10 @@ export const siteConfig = {
   analytics: {
     gaId: process.env.NEXT_PUBLIC_GA_ID || '',
     gtmId: process.env.NEXT_PUBLIC_GTM_ID || 'GTM-TWGZDH52',
-    gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || '',
+    gscVerification:
+      process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      'ub2xfW9R64KER46T8abX7Nrw8Fz4HG1QTERup4Rv0uA',
   },
 };
 

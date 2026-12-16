@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /login/
+Disallow: /auth/
+Disallow: /private/
 
+Host: https://web-tool-box.github.io
 Sitemap: https://web-tool-box.github.io/sitemap.xml

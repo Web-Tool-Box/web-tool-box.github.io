@@ -42,7 +42,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: siteConfig.url,
     title: `${siteConfig.name} - Free In-Browser Tools Suite`,
     description: siteConfig.description,
     siteName: siteConfig.name,
@@ -74,10 +73,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: siteConfig.analytics.gscVerification || 'google-site-verification-placeholder',
-  },
-  alternates: {
-    canonical: siteConfig.url,
+    google: siteConfig.analytics.gscVerification,
   },
   other: {
     'google-adsense-account': siteConfig.adsense.publisherId,
@@ -148,6 +144,27 @@ export default function RootLayout({
           id="adsense-script"
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9193773194117466"
           crossOrigin="anonymous"
+        />
+
+        {/* Root Organization Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              '@id': `${siteConfig.url}/#organization`,
+              name: siteConfig.name,
+              url: `${siteConfig.url}/`,
+              logo: `${siteConfig.url}/favicon-512.png`,
+              founder: {
+                '@type': 'Person',
+                name: 'Khushwinder',
+                url: 'https://khushwinder-dev.github.io/',
+              },
+              sameAs: [siteConfig.links.github, 'https://khushwinder-dev.github.io/'],
+            }),
+          }}
         />
       </head>
       <body className="flex flex-col min-h-screen">
