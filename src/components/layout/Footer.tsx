@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ShieldCheck, Github } from 'lucide-react';
+import { Github } from 'lucide-react';
 import { CATEGORIES, siteConfig } from '@/config/site';
 import { Logo } from '@/components/common/Logo';
 
@@ -20,10 +20,6 @@ export function Footer() {
               Your all-in-one suite of 60+ fast, modern, and 100% private online tools.
               Engineered with WebAssembly and client-side JavaScript so your confidential files and text never leave your machine.
             </p>
-            <div className="flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Zero server logging • No signup required</span>
-            </div>
           </div>
 
           {/* Categories Column */}
