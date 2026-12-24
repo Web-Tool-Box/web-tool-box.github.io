@@ -126,7 +126,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <p>© {currentYear} WebToolBox. All rights reserved. Free & Open online utility suite.</p>
+          <p>© {currentYear} WebToolBox. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1 text-slate-400">
               Built for speed & privacy
