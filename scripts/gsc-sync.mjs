@@ -83,6 +83,9 @@ function discoverKeyUrls(baseHttpUrl, inspectAll) {
 
   return [
     `${baseHttpUrl}/`,
+    `${baseHttpUrl}/guides/`,
+    `${baseHttpUrl}/guides/json-formatting-validation-and-api-debugging-guide/`,
+    `${baseHttpUrl}/editorial-standards/`,
     `${baseHttpUrl}/category/text/`,
     `${baseHttpUrl}/category/developer/`,
     `${baseHttpUrl}/category/image/`,
@@ -319,13 +322,29 @@ async function main() {
   console.log(`Credentials : ${credentialsPath}`);
   console.log(`Target Site : ${configuredSiteUrl}`);
 
-  const { auth, mode, identity } = await getAuthClient(credentialsPath, tokenPath);
+  let { auth, mode, identity } = await getAuthClient(credentialsPath, tokenPath);
   console.log(`Auth Mode   : ${mode}${identity ? ` (${identity})` : ''}\n`);
 
-  const searchconsole = google.searchconsole({ version: 'v1', auth });
+  let searchconsole = google.searchconsole({ version: 'v1', auth });
 
   console.log('[1/3] Checking accessible Search Console properties...');
-  const sitesRes = await searchconsole.sites.list();
+  let sitesRes;
+  try {
+    sitesRes = await searchconsole.sites.list();
+  } catch (err) {
+    const isInvalidGrant =
+      mode === 'oauth-cached' &&
+      String(err?.message || err).toLowerCase().includes('invalid_grant');
+    if (!isInvalidGrant) throw err;
+
+    console.log('[Auth] Cached OAuth token expired or revoked (invalid_grant). Clearing token and starting fresh browser authorization...\n');
+    try {
+      fs.unlinkSync(tokenPath);
+    } catch {}
+    ({ auth, mode, identity } = await getAuthClient(credentialsPath, tokenPath));
+    searchconsole = google.searchconsole({ version: 'v1', auth });
+    sitesRes = await searchconsole.sites.list();
+  }
   const sites = sitesRes.data.siteEntry || [];
 
   for (const s of sites) {
