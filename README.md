@@ -143,6 +143,14 @@ A GitHub Actions workflow is pre-configured in `.github/workflows/deploy.yml`:
 - Runs `npm run build` to export static HTML.
 - Uploads the `/out` directory artifact and deploys to GitHub Pages via `actions/deploy-pages`.
 
+### Manual CLI Deployment (`npm run deploy`)
+
+You can also build and deploy the static `/out` bundle directly to the `gh-pages` branch using `gh-pages`:
+```bash
+npm run deploy
+```
+This runs `predeploy` (`npm run build`) and publishes `./out` (including `.nojekyll`, `ads.txt`, and `sitemap.xml`) to the `gh-pages` branch.
+
 ---
 
 ## Official Launch Checklist
