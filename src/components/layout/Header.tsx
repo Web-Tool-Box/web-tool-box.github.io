@@ -57,6 +57,9 @@ export function Header() {
             <Link href="/#popular" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
               Popular Tools
             </Link>
+            <Link href="/guides/" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+              Guides
+            </Link>
             <a
               href="https://khushwinder-dev.github.io"
               target="_blank"
@@ -103,6 +106,20 @@ export function Header() {
               ))}
             </div>
             <div className="flex flex-col gap-2 pt-1 text-sm font-medium">
+              <Link
+                href="/guides/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900"
+              >
+                Guides &amp; Handbooks
+              </Link>
+              <Link
+                href="/editorial-standards/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900"
+              >
+                Editorial Standards
+              </Link>
               <Link
                 href="/privacy/"
                 onClick={() => setMobileMenuOpen(false)}

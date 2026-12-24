@@ -115,12 +115,12 @@ export const miscTools: ToolDefinition[] = [
     icon: 'Smile',
     isPopular: true,
     content: {
-      whatItIs: 'The Emoji Keyboard & Search Picker gives you instant access to the complete Unicode emoji library. Search by emotion, object, or keyword, browse by curated categories, and copy any emoji to your clipboard with a single click.',
+      whatItIs: 'The Emoji Keyboard & Search Picker gives you instant access to a curated Unicode emoji library. Search by emotion, object, or keyword, browse by category, click to copy individually, or assemble multi-emoji sequences in the composer tray.',
       howToUse: [
-        'Type keywords in the search bar (e.g., "fire", "heart", "smile", "rocket").',
-        'Or click a category tab (Smileys, Animals, Food, Travel, Activities, Objects, Symbols).',
-        'Click on any emoji to copy it immediately to your clipboard.',
-        'View your recently copied emojis for quick repeat access.',
+        'Type keywords in the search bar (e.g., "fire", "heart", "rocket", "code").',
+        'Or click a category filter tab (Smileys, Gestures, Hearts & Symbols, Tech & Work, Nature & Travel, Celebration & Food).',
+        'Click on any emoji to copy it immediately to your clipboard and append it to the composer tray.',
+        'Click "Copy All" on the composer tray to paste a sequence of emojis together.',
       ],
       useCases: [
         'Adding personality and engagement to tweets, LinkedIn posts, and email subject lines.',
@@ -160,19 +160,19 @@ export const miscTools: ToolDefinition[] = [
   {
     slug: 'typing-speed-test',
     title: 'Typing Speed Test (WPM & Accuracy)',
-    description: 'Test your typing speed (Words Per Minute) and accuracy with 1-minute, 3-minute, and custom typing tests. Live keystroke stats and error analysis.',
+    description: 'Test your typing speed (Words Per Minute) and accuracy across prose, web engineering, and code passages with instant error highlighting.',
     category: 'misc',
     primaryKeyword: 'typing speed test online wpm',
-    keywords: ['typing speed test', 'wpm test online', 'words per minute test', 'typing test 1 minute', 'typing accuracy test', 'keyboard speed test'],
+    keywords: ['typing speed test', 'wpm test online', 'words per minute test', 'typing accuracy test', 'keyboard speed test'],
     icon: 'Keyboard',
     isPopular: true,
     content: {
-      whatItIs: 'The Typing Speed Test measures your keystroke velocity (Words Per Minute - WPM), raw WPM, typing accuracy percentage, and error frequency in real-time. Choose between 1-minute, 2-minute, or 3-minute tests with diverse text prompts and celebratory completion stats.',
+      whatItIs: 'The Typing Speed Test measures your keystroke velocity (Words Per Minute - WPM) and character-level typing accuracy in real time. Switch between prose, web engineering, and JavaScript code passages with live green/red character feedback.',
       howToUse: [
-        'Select your test duration (60 seconds, 120 seconds, or 180 seconds).',
-        'Click into the typing box and begin typing the prompt text.',
-        'Watch your live WPM, accuracy %, and time countdown update in real time.',
-        'Review your comprehensive performance report and try again to beat your high score.',
+        'Choose your passage type (Classic Pangram, Web Engineering, or Code & Syntax).',
+        'Click into the typing box and begin typing the displayed prompt text.',
+        'Watch your live WPM and accuracy percentage update automatically on every keystroke.',
+        'Click "Try Again" at any time to reset the timer and beat your previous speed.',
       ],
       useCases: [
         'Preparing for remote job typing assessments and data entry certifications.',

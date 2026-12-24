@@ -72,8 +72,20 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: siteConfig.analytics.gscVerification,
+  ...(siteConfig.analytics.gscVerification
+    ? {
+        verification: {
+          google: siteConfig.analytics.gscVerification,
+        },
+      }
+    : {}),
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/favicon-192.png', sizes: '192x192', type: 'image/png' }],
   },
   other: {
     'google-adsense-account': siteConfig.adsense.publisherId,

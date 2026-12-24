@@ -17,6 +17,7 @@ import {
 import { ToolDefinition } from '@/types/tool';
 import { CATEGORIES, siteConfig } from '@/config/site';
 import { TOOLS } from '@/config/tools.config';
+import { getGuidesByCategory, GUIDES } from '@/config/guides.config';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { PrivacyBadge } from '@/components/common/PrivacyBadge';
 import { isFavorite, toggleFavorite, addRecentTool } from '@/lib/storage';
@@ -32,6 +33,11 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const category = CATEGORIES[tool.category];
+  const matchingGuides = getGuidesByCategory(tool.category);
+  const featuredGuide =
+    matchingGuides.find((g) => g.relatedTools.includes(tool.slug)) ||
+    matchingGuides[0] ||
+    GUIDES[0];
 
   useEffect(() => {
     setFavorite(isFavorite(tool.slug));
@@ -184,13 +190,54 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
                 </h2>
                 <div className="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base space-y-3">
                   <p>{tool.content.whatItIs}</p>
-                  <p>
-                    Unlike many traditional web tools that transfer your sensitive inputs to third-party remote servers,
-                    our <strong>{tool.title}</strong> is executed entirely inside your modern web browser using client-side JavaScript APIs and WebAssembly.
-                    This guarantees maximum processing speed, works reliably even with large files, and offers unconditional privacy.
-                  </p>
+                  {tool.content.deepDive?.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
                 </div>
               </section>
+
+              {/* Worked Examples */}
+              {tool.content.examples && tool.content.examples.length > 0 && (
+                <section className="bg-white dark:bg-slate-900/60 rounded-2xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 space-y-5">
+                  <h2 className="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                    <div className="w-2 h-6 bg-indigo-600 rounded-full" />
+                    Worked Examples
+                  </h2>
+                  <div className="space-y-4">
+                    {tool.content.examples.map((ex, idx) => (
+                      <div
+                        key={idx}
+                        className="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3"
+                      >
+                        <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                          {ex.title}
+                        </h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+                          <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                            <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                              Input
+                            </span>
+                            <span className="text-slate-800 dark:text-slate-200 break-words whitespace-pre-wrap">
+                              {ex.input}
+                            </span>
+                          </div>
+                          <div className="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                            <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-1">
+                              Output
+                            </span>
+                            <span className="text-slate-800 dark:text-slate-200 break-words whitespace-pre-wrap">
+                              {ex.output}
+                            </span>
+                          </div>
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                          {ex.explanation}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {/* How To Use (Steps) */}
               <section className="bg-white dark:bg-slate-900/60 rounded-2xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 space-y-5">
@@ -313,12 +360,38 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
               <div className="bg-emerald-50/50 dark:bg-emerald-950/20 rounded-2xl p-5 border border-emerald-200/60 dark:border-emerald-800/40 space-y-2">
                 <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-bold text-sm">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Privacy First Guarantee</span>
+                  <span>Client-Side Architecture</span>
                 </div>
                 <p className="text-xs text-emerald-700/90 dark:text-emerald-300/80 leading-relaxed">
-                  Your inputs, files, and generated files are stored in temporary browser memory and never uploaded to remote servers.
+                  Executed strictly inside your browser tab. Read our{' '}
+                  <Link href="/editorial-standards/" className="underline font-semibold">
+                    Engineering Standards
+                  </Link>
+                  .
                 </p>
               </div>
+
+              {/* Companion Technical Guide */}
+              {featuredGuide && (
+                <Link
+                  href={`/guides/${featuredGuide.slug}/`}
+                  className="block bg-white dark:bg-slate-900/60 rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500 transition-all space-y-2 group"
+                >
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    Recommended Handbook
+                  </span>
+                  <h3 className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-snug">
+                    {featuredGuide.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+                    {featuredGuide.description}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 pt-1">
+                    <span>Read Guide ({featuredGuide.readingTime})</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </Link>
+              )}
             </div>
           </div>
 

@@ -17,6 +17,29 @@ export default function WordCounter() {
     const readingTime = Math.ceil(words / 200); // 200 WPM
     const speakingTime = Math.ceil(words / 130); // 130 WPM
 
+    // Keyword density (excluding ultra-common stop words)
+    const STOP = new Set([
+      'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with',
+      'is', 'are', 'was', 'were', 'be', 'been', 'it', 'this', 'that', 'by', 'as', 'from', 'your', 'you',
+    ]);
+    const freq: Record<string, number> = {};
+    if (trimmed) {
+      for (const raw of trimmed.toLowerCase().replace(/[^a-z0-9\s'-]/g, ' ').split(/\s+/)) {
+        const w = raw.replace(/^['-]+|['-]+$/g, '');
+        if (w.length > 2 && !STOP.has(w)) {
+          freq[w] = (freq[w] || 0) + 1;
+        }
+      }
+    }
+    const topKeywords = Object.entries(freq)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([word, count]) => ({
+        word,
+        count,
+        density: words > 0 ? ((count / words) * 100).toFixed(1) : '0.0',
+      }));
+
     return {
       words,
       characters,
@@ -25,6 +48,7 @@ export default function WordCounter() {
       paragraphs,
       readingTime,
       speakingTime,
+      topKeywords,
     };
   }, [text]);
 
@@ -173,6 +197,67 @@ export default function WordCounter() {
           <Download className="w-4 h-4" />
           <span>Download .txt</span>
         </button>
+      </div>
+
+      {/* Platform Limits & Top Keyword Density */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+            Platform Character Limits
+          </span>
+          <div className="grid grid-cols-2 gap-2 text-xs">
+            {[
+              { label: 'SEO Meta Title', limit: 60 },
+              { label: 'SEO Description', limit: 155 },
+              { label: 'X / Twitter Post', limit: 280 },
+              { label: 'LinkedIn Summary', limit: 3000 },
+            ].map((p) => {
+              const pct = Math.min(100, Math.round((stats.characters / p.limit) * 100));
+              const over = stats.characters > p.limit;
+              return (
+                <div key={p.label} className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div className="flex justify-between font-semibold text-slate-700 dark:text-slate-300">
+                    <span>{p.label}</span>
+                    <span className={over ? 'text-rose-500' : 'text-emerald-600 dark:text-emerald-400'}>
+                      {stats.characters}/{p.limit}
+                    </span>
+                  </div>
+                  <div className="h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${over ? 'bg-rose-500' : 'bg-indigo-500'}`}
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
+            Top Keyword Density
+          </span>
+          {stats.topKeywords.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {stats.topKeywords.map((kw) => (
+                <span
+                  key={kw.word}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300"
+                >
+                  <span className="font-semibold">{kw.word}</span>
+                  <span className="text-[11px] font-mono text-indigo-600 dark:text-indigo-400">
+                    {kw.count} ({kw.density}%)
+                  </span>
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-slate-400">
+              Start typing or load a sample to analyze recurring keywords and density percentages.
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

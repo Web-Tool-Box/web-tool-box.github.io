@@ -91,9 +91,19 @@ export function Footer() {
           {/* Legal & Info Column */}
           <div>
             <h3 className="font-bold text-sm text-slate-900 dark:text-white uppercase tracking-wider mb-4">
-              Company & Legal
+              Resources &amp; Legal
             </h3>
             <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link href="/guides/" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  Technical Guides
+                </Link>
+              </li>
+              <li>
+                <Link href="/editorial-standards/" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                  Editorial Standards
+                </Link>
+              </li>
               <li>
                 <Link href="/privacy/" className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                   Privacy Policy
@@ -116,7 +126,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
-                  Contact & Support
+                  Contact &amp; Support
                 </a>
               </li>
             </ul>

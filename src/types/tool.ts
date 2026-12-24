@@ -12,11 +12,20 @@ export interface ToolFAQ {
   answer: string;
 }
 
+export interface ToolExample {
+  title: string;
+  input: string;
+  output: string;
+  explanation: string;
+}
+
 export interface ToolContent {
   whatItIs: string;
   howToUse: string[];
   useCases: string[];
   tips: string[];
+  deepDive?: string[];
+  examples?: ToolExample[];
 }
 
 export interface ToolDefinition {

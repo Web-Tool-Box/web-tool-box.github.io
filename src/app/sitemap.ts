@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { MetadataRoute } from 'next';
 import { TOOLS } from '@/config/tools.config';
+import { GUIDES } from '@/config/guides.config';
 import { CATEGORIES, siteConfig } from '@/config/site';
 
 function getMtime(relativePath: string): Date {
@@ -26,6 +27,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/guides/`,
+      lastModified: getMtime('src/app/guides/page.tsx'),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/editorial-standards/`,
+      lastModified: getMtime('src/app/editorial-standards/page.tsx'),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/privacy/`,
       lastModified: getMtime('src/app/privacy/page.tsx'),
       changeFrequency: 'monthly',
@@ -45,7 +58,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // 2. Category Pages
+  // 2. Guide Pages
+  const guidePageMtime = getMtime('src/app/guides/[slug]/page.tsx');
+  const guidePages: MetadataRoute.Sitemap = GUIDES.map((guide) => ({
+    url: `${baseUrl}/guides/${guide.slug}/`,
+    lastModified: guidePageMtime,
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
+
+  // 3. Category Pages
   const categoryPages: MetadataRoute.Sitemap = Object.keys(CATEGORIES).map((cat) => ({
     url: `${baseUrl}/category/${cat}/`,
     lastModified: categoryPageMtime,
@@ -53,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  // 3. Tool Pages (All tools)
+  // 4. Tool Pages (All tools)
   const toolPages: MetadataRoute.Sitemap = TOOLS.map((tool) => ({
     url: `${baseUrl}/tools/${tool.slug}/`,
     lastModified: toolPageMtime,
@@ -61,5 +83,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: tool.isPopular ? 0.95 : 0.8,
   }));
 
-  return [...staticPages, ...categoryPages, ...toolPages];
+  return [...staticPages, ...guidePages, ...categoryPages, ...toolPages];
 }
