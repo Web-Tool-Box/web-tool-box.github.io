@@ -21,7 +21,7 @@ export const siteConfig = {
   },
   analytics: {
     gaId: process.env.NEXT_PUBLIC_GA_ID || '',
-    gtmId: process.env.NEXT_PUBLIC_GTM_ID || 'GTM-TWGZDH52',
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID || 'GTM-N55BJ8GS',
     gscVerification:
       process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
       process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||

@@ -141,7 +141,7 @@ export default function RootLayout({
         {/* Google Tag Manager / Analytics */}
         <script
           async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-TWGZDH52"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-N55BJ8GS"
         />
         <script
           dangerouslySetInnerHTML={{
@@ -186,7 +186,7 @@ export default function RootLayout({
         {/* Google Tag Manager (noscript fallback) */}
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-TWGZDH52"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-N55BJ8GS"
             height="0"
             width="0"
             style={{ display: 'none', visibility: 'hidden' }}
