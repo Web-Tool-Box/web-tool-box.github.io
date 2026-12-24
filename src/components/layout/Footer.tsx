@@ -18,7 +18,6 @@ export function Footer() {
             </Link>
             <p className="text-sm leading-relaxed max-w-sm">
               Your all-in-one suite of 60+ fast, modern, and 100% private online tools.
-              Engineered with WebAssembly and client-side JavaScript so your confidential files and text never leave your machine.
             </p>
           </div>
 
